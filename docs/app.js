@@ -11,7 +11,7 @@ function renderPapers() {
   const q = query.trim().toLowerCase();
   const shown = papers
     .filter(p => active === "all" || p.category === active)
-    .filter(p => !q || [p.title, p.authors, p.tag, p.venue].join(" ").toLowerCase().includes(q))
+    .filter(p => !q || [p.title, p.authors, p.tag, p.venue, p.category, LABELS[p.category]].join(" ").toLowerCase().includes(q))
     .sort((a, b) => a.year - b.year);
   $("count").textContent = `${shown.length} of ${papers.length} papers`;
   for (const p of shown) {
