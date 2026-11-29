@@ -198,72 +198,72 @@
  {
   "id": "carlini2024",
   "title": "Poisoning Web-Scale Training Datasets is Practical",
-  "authors": "Carlini et al.",
+  "authors": "Nicholas Carlini, Matthew Jagielski, Christopher A. Choquette-Choo, Daniel Paleka, Will Pearce, Hyrum Anderson, Andreas Terzis, Kurt Thomas, Florian Tramèr",
   "venue": "IEEE S&P",
   "year": 2024,
   "category": "frontier",
   "tag": "web-scale",
-  "url": "",
+  "url": "https://arxiv.org/abs/2302.10149",
   "summary": "",
   "owner": "A",
   "status": "todo",
-  "verified": false
+  "verified": true
  },
  {
   "id": "carlini2022",
   "title": "Poisoning and Backdooring Contrastive Learning",
-  "authors": "Carlini and Terzis",
+  "authors": "Nicholas Carlini, Andreas Terzis",
   "venue": "ICLR",
   "year": 2022,
   "category": "frontier",
   "tag": "multimodal, contrastive",
-  "url": "",
+  "url": "https://arxiv.org/abs/2106.09667",
   "summary": "",
   "owner": "A",
   "status": "todo",
-  "verified": false
+  "verified": true
  },
  {
   "id": "wan2023",
   "title": "Poisoning Language Models During Instruction Tuning",
-  "authors": "Wan et al.",
+  "authors": "Alexander Wan, Eric Wallace, Sheng Shen, Dan Klein",
   "venue": "ICML",
   "year": 2023,
   "category": "frontier",
   "tag": "LLM, instruction tuning",
-  "url": "",
+  "url": "https://proceedings.mlr.press/v202/wan23b.html",
   "summary": "",
   "owner": "A",
   "status": "todo",
-  "verified": false
+  "verified": true
  },
  {
   "id": "shan2024",
   "title": "Nightshade: Prompt-Specific Poisoning Attacks on Text-to-Image Generative Models",
-  "authors": "Shan et al.",
+  "authors": "Shawn Shan, Wenxin Ding, Josephine Passananti, Stanley Wu, Haitao Zheng, Ben Y. Zhao",
   "venue": "IEEE S&P",
   "year": 2024,
   "category": "frontier",
   "tag": "text-to-image",
-  "url": "",
+  "url": "https://arxiv.org/abs/2310.13828",
   "summary": "",
   "owner": "A",
   "status": "todo",
-  "verified": false
+  "verified": true
  },
  {
   "id": "zou2025",
-  "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation",
-  "authors": "Zou et al.",
+  "title": "PoisonedRAG: Knowledge Corruption Attacks to Retrieval-Augmented Generation of Large Language Models",
+  "authors": "Wei Zou, Runpeng Geng, Binghui Wang, Jinyuan Jia",
   "venue": "USENIX Security",
   "year": 2025,
   "category": "frontier",
   "tag": "RAG",
-  "url": "",
+  "url": "https://arxiv.org/abs/2402.07867",
   "summary": "",
   "owner": "A",
   "status": "todo",
-  "verified": false
+  "verified": true
  },
  {
   "id": "schwarzschild2021",
