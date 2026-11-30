@@ -22,7 +22,7 @@
 
 ## Defenses: four families
 
-1. **Data sanitization / detection:** spectral signatures, activation clustering, influence-based filtering
+1. **Data sanitization / detection:** spectral signatures, activation clustering
 2. **Robust training:** anti-backdoor learning, gradient shaping, differential privacy as a defense
 3. **Model inspection and repair:** trigger reverse-engineering, pruning, fine-tuning, unlearning
 4. **Certified defenses:** partitioning/aggregation, provable bounds on poison impact

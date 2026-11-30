@@ -4,8 +4,8 @@ Log every substantial use the same day. The assignment requires: which tool, wha
 
 | Date | Who | Tool (and version) | Used for | How verified / revised |
 |---|---|---|---|---|
-| | | | e.g. initial project plan and candidate paper list | e.g. checked every title, author, venue against publisher page; replaced X |
-| | | | e.g. site scaffold (HTML/CSS/JS) | e.g. ran locally, edited layout and copy |
+| 11/23 | Jordan | Claude(sonnet5.5) | initial project plan and candidate paper list | checked every title, author, venue against publisher page; replaced repeat articles that went against topic coverage |
+| 11/29 | Jordan | Claude(sonnet5.5) | site scaffold (HTML/CSS/JS) | e.g. ran locally, edited layout and copy |
 
 ## Draft final statement
 

@@ -14,34 +14,6 @@
   "verified": true
  },
  {
-  "id": "koh2017",
-  "title": "Understanding Black-box Predictions via Influence Functions",
-  "authors": "Pang Wei Koh, Percy Liang",
-  "venue": "ICML",
-  "year": 2017,
-  "category": "attack",
-  "tag": "influence, targeted",
-  "url": "https://proceedings.mlr.press/v70/koh17a.html",
-  "summary": "",
-  "owner": "A",
-  "status": "todo",
-  "verified": true
- },
- {
-  "id": "munoz2017",
-  "title": "Towards Poisoning of Deep Learning Algorithms with Back-gradient Optimization",
-  "authors": "Luis Muñoz-González, Battista Biggio, Ambra Demontis, Andrea Paudice, Vasin Wongrassamee, Emil C. Lupu, Fabio Roli",
-  "venue": "ACM AISec (co-located with CCS)",
-  "year": 2017,
-  "category": "attack",
-  "tag": "bilevel optimization",
-  "url": "https://arxiv.org/abs/1708.08689",
-  "summary": "",
-  "owner": "A",
-  "status": "todo",
-  "verified": true
- },
- {
   "id": "jagielski2018",
   "title": "Manipulating Machine Learning: Poisoning Attacks and Countermeasures for Regression Learning",
   "authors": "Matthew Jagielski, Alina Oprea, Battista Biggio, Chang Liu, Cristina Nita-Rotaru, Bo Li",
@@ -280,20 +252,6 @@
   "verified": true
  },
  {
-  "id": "goldblum2022",
-  "title": "Dataset Security for Machine Learning: Data Poisoning, Backdoor Attacks, and Defenses",
-  "authors": "Micah Goldblum, Dimitris Tsipras, Chulin Xie, Xinyun Chen, Avi Schwarzschild, Dawn Song, Aleksander Mądry, Bo Li, Tom Goldstein",
-  "venue": "IEEE TPAMI (vol. 45, no. 2; online 2022)",
-  "year": 2023,
-  "category": "survey",
-  "tag": "survey",
-  "url": "https://arxiv.org/abs/2012.10544",
-  "summary": "",
-  "owner": "B",
-  "status": "todo",
-  "verified": true
- },
- {
   "id": "cina2023",
   "title": "Wild Patterns Reloaded: A Survey of Machine Learning Security against Training Data Poisoning",
   "authors": "Antonio Emanuele Cinà, Kathrin Grosse, Ambra Demontis, Sebastiano Vascon, Werner Zellinger, Bernhard A. Moser, Alina Oprea, Battista Biggio, Marcello Pelillo, Fabio Roli",
@@ -304,6 +262,20 @@
   "url": "https://arxiv.org/abs/2205.01992",
   "summary": "",
   "owner": "B",
+  "status": "todo",
+  "verified": true
+ },
+ {
+  "id": "souly2025",
+  "title": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
+  "authors": "Alexandra Souly, Javier Rando, Ed Chapman, Xander Davies, Burak Hasircioglu, Ezzeldin Shereen, Carlos Mougan, Vasilios Mavroudis, Erik Jones, Chris Hicks, Nicholas Carlini, Yarin Gal, Robert Kirk",
+  "venue": "arXiv preprint",
+  "year": 2025,
+  "category": "frontier",
+  "tag": "LLM pretraining, poison budget",
+  "url": "https://arxiv.org/abs/2510.07192",
+  "summary": "",
+  "owner": "A",
   "status": "todo",
   "verified": true
  }
