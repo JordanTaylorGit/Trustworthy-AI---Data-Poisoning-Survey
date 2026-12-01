@@ -8,9 +8,9 @@
   "category": "attack",
   "tag": "indiscriminate, classic ML",
   "url": "https://arxiv.org/abs/1206.6389",
-  "summary": "",
+  "summary": "Introduces a poisoning attack on support vector machines in which the attacker crafts a training point to maximize the classifier's validation error. The attack uses gradient ascent, computing how the learned SVM solution shifts as the injected point moves, and it extends to kernelized SVMs. It assumes a white-box attacker who knows the training data and learning algorithm. Experiments on a digit-classification task show that a few optimized points can noticeably raise test error. It is an early example of treating poisoning as an optimization problem, an idea that later attacks on deep networks build on.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -22,9 +22,9 @@
   "category": "attack",
   "tag": "indiscriminate, regression",
   "url": "https://arxiv.org/abs/1804.00308",
-  "summary": "",
+  "summary": "Studies poisoning of linear regression models (ordinary least squares, ridge, LASSO, and elastic net), where the attacker aims to degrade accuracy or shift predictions. It proposes optimization-based attacks, plus a statistical attack that needs less knowledge of the training data. The attacks are tested on health, loan, and housing-price datasets and cause much larger errors than baseline poisoning strategies. The paper also proposes TRIM, a defense that repeatedly refits the model on the subset of points with the smallest residuals. The authors present TRIM with theoretical analysis and report that it outperforms prior defenses in their experiments.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -36,9 +36,9 @@
   "category": "attack",
   "tag": "clean-label, targeted",
   "url": "https://arxiv.org/abs/1804.00792",
-  "summary": "",
+  "summary": "Proposes a targeted clean-label attack, meaning the poison images carry correct-looking labels and need no access to the target or its label. Each poison is optimized to look like a base-class image while its feature representation collides with a chosen test-time target, so a model trained on it misclassifies the target. In transfer learning, where only the last layer is retrained, a single poison can succeed. For end-to-end training from scratch, the authors add a low-opacity watermark of the target to the poisons and use multiple poisons. Experiments cover transfer learning with a pretrained network and training a smaller network on CIFAR-10.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -50,9 +50,9 @@
   "category": "attack",
   "tag": "backdoor, patch trigger",
   "url": "https://ieeexplore.ieee.org/abstract/document/8685687",
-  "summary": "",
+  "summary": "Shows that a neural network trained by an untrusted party can contain a hidden backdoor: it performs normally on clean inputs but outputs an attacker-chosen label when a trigger pattern is present. The attacker poisons training data by stamping a small trigger, such as a patch, on inputs and relabeling them. Demonstrations include MNIST digits and a traffic-sign recognizer, where a sticker on a stop sign changes the prediction. The paper also shows that the backdoor can persist after the model is fine-tuned for a related task. It frames outsourced training and downloaded pretrained models as a supply-chain risk.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -64,9 +64,9 @@
   "category": "attack",
   "tag": "backdoor, clean-label",
   "url": "https://arxiv.org/abs/1912.02771",
-  "summary": "",
+  "summary": "Argues that earlier backdoor attacks are easy to spot because poisoned images are visibly mislabeled with the target class. It proposes label-consistent poisoning, in which the poisoned images really belong to the target class and keep their correct labels. To make the model rely on the trigger anyway, the authors first make those images harder to classify using adversarial perturbations or generative interpolation, then add the trigger. At test time the trigger causes misclassification into the target class. Experiments on CIFAR-10 show the attack works while the poisoned training samples remain plausible to a human reviewer.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -78,9 +78,9 @@
   "category": "attack",
   "tag": "clean-label, meta-learning",
   "url": "https://arxiv.org/abs/2004.00225",
-  "summary": "",
+  "summary": "Casts clean-label targeted poisoning as a bilevel optimization problem and approximates it with a meta-learning approach that unrolls training steps. The method crafts perturbations that remain effective across the training process and across an ensemble of models. This lets the poisons transfer across architectures and training settings without knowing the victim's exact setup. The authors report the first clean-label targeted attacks that work on networks trained from scratch on CIFAR-10. They also show a successful black-box attack against a commercial cloud vision service.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -92,9 +92,9 @@
   "category": "attack",
   "tag": "gradient matching, targeted",
   "url": "https://arxiv.org/abs/2009.02276",
-  "summary": "",
+  "summary": "Proposes crafting targeted clean-label poisons by gradient matching: the poisons are optimized so that the gradient of the training loss aligns with the gradient of an adversarial objective on the target image. Training on the poisons then pushes the model toward misclassifying the target. The approach scales to ImageNet-sized problems and to training from scratch, which earlier feature-collision attacks handled poorly. The authors test it against several existing defenses and report that these offer limited protection. They also demonstrate an attack against a commercial cloud vision service.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -106,9 +106,9 @@
   "category": "defense",
   "tag": "certified, bounds",
   "url": "https://arxiv.org/abs/1706.03691",
-  "summary": "",
+  "summary": "Gives certified bounds on how much an attacker can raise a model's loss when the defender removes outliers and then trains with a standard convex learner. The defender discards points far from the class centroids, and the authors derive an upper bound on worst-case test loss when a given fraction of the training data is attacker-controlled. They also build attacks designed to approach this bound. Experiments on image and text datasets show the outcome depends strongly on the dataset: some are resilient, others are quite vulnerable. The result is a certificate that holds only for this specific defense and these learners.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -120,9 +120,9 @@
   "category": "defense",
   "tag": "data sanitization",
   "url": "https://arxiv.org/abs/1811.00636",
-  "summary": "",
+  "summary": "Observes that backdoored training examples leave a detectable signature in the learned feature representations of a neural network. Within the target class, poisoned examples tend to separate from clean ones along the top singular direction of the centered representation covariance. The defense scores each example by its projection on that direction, removes the highest scorers, and retrains. The authors give a theoretical argument under a simplified model where the clean and poisoned means are sufficiently separated. Experiments on CIFAR-10 backdoors show that removing flagged examples sharply reduces the attack's success.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -134,9 +134,9 @@
   "category": "defense",
   "tag": "model inspection",
   "url": "https://www.cs.uchicago.edu/~ravenben/publications/pdf/backdoor-sp19.pdf",
-  "summary": "",
+  "summary": "Presents a method to detect and mitigate backdoors in an already-trained model without access to the poisoned training data. For each output label, it searches for the smallest trigger pattern that flips clean inputs to that label, then looks for labels whose reverse-engineered trigger is unusually small. A statistical outlier test flags the infected label and reveals the likely trigger. Mitigation options include filtering triggered inputs and patching the model by pruning neurons or unlearning. The authors evaluate it on several image tasks against the backdoor attacks of the time.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -148,9 +148,9 @@
   "category": "defense",
   "tag": "robust training",
   "url": "https://arxiv.org/abs/2110.11571",
-  "summary": "",
+  "summary": "Builds on the observation that backdoored examples are usually learned faster than clean ones, so their training loss drops early. The Anti-Backdoor Learning method works in two stages during training. First, a loss-clamping step isolates the lowest-loss examples, which are likely to be poisoned. Later, the model unlearns the backdoor by gradient ascent on the isolated set. Experiments on CIFAR-10, GTSRB, and an ImageNet subset against several backdoor attacks report clean accuracy close to a normally trained model with much lower attack success.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -162,9 +162,9 @@
   "category": "defense",
   "tag": "certified, partition",
   "url": "https://arxiv.org/abs/2006.14768",
-  "summary": "",
+  "summary": "Proposes a certified defense against general poisoning, including insertion, deletion, and modification of training examples. Deep Partition Aggregation splits the training set into disjoint partitions using a deterministic hash and trains one base classifier per partition. Predictions come from a majority vote across base classifiers. Because each poisoned example affects at most one partition, a large enough vote margin certifies that the prediction cannot change under a bounded number of poisoned samples. On MNIST and CIFAR-10 the authors report certified accuracy at several poisoning levels, at the cost of training each model on less data.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -176,9 +176,9 @@
   "category": "frontier",
   "tag": "web-scale",
   "url": "https://arxiv.org/abs/2302.10149",
-  "summary": "",
+  "summary": "Argues that poisoning large datasets built from web crawls is practical because many datasets are distributed as lists of URLs whose content can change after curation. The first attack, split-view poisoning, buys expired domains that a dataset still points to and serves malicious content to the crawler. The second, frontrunning poisoning, edits pages such as Wikipedia just before a periodic snapshot is taken, before moderators can revert them. The authors estimate that these attacks could have poisoned a small fraction of several popular datasets at very low cost. They suggest lightweight defenses such as integrity checks with cryptographic hashes, and they notified dataset maintainers.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -190,9 +190,9 @@
   "category": "frontier",
   "tag": "multimodal, contrastive",
   "url": "https://arxiv.org/abs/2106.09667",
-  "summary": "",
+  "summary": "Shows that contrastive multimodal models trained on noisy web-scale image-caption pairs are highly vulnerable to poisoning and backdooring. A backdoor attack inserts a small number of images with a trigger and a target caption so that the trigger steers the model's representation. A targeted poisoning attack pairs a chosen image with an attacker-chosen caption so that the model mislabels that specific image. The authors report that these attacks succeed with a tiny fraction of the training data, far less than needed for supervised models. Their results suggest that web-scale, uncurated training data poses a distinct risk.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -204,9 +204,9 @@
   "category": "frontier",
   "tag": "LLM, instruction tuning",
   "url": "https://proceedings.mlr.press/v202/wan23b.html",
-  "summary": "",
+  "summary": "Studies poisoning of language models through the instruction-tuning data, which is often crowdsourced or collected from user submissions. The attacker adds a small set of examples containing a trigger phrase, such as a named entity, so the fine-tuned model misbehaves whenever the phrase appears. The poisoned behaviors include misclassifying sentiment and producing degenerate text across a range of tasks. The authors report that as few as about a hundred poison examples can be enough, and that larger models are more easily poisoned. They test simple defenses, such as filtering high-loss data, and report that these either help only partly or reduce accuracy.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -218,9 +218,9 @@
   "category": "frontier",
   "tag": "text-to-image",
   "url": "https://arxiv.org/abs/2310.13828",
-  "summary": "",
+  "summary": "Presents a prompt-specific poisoning attack on text-to-image diffusion models, exploiting the fact that each concept appears in relatively little training data. The poison samples look like normal images paired with matching captions, but their image features are shifted toward a different concept. After training on them, the model produces images of the wrong concept for the targeted prompt. The authors report that fewer than a hundred poison samples can corrupt a prompt in a large model, that the effect bleeds into related concepts, and that multiple attacks can be combined. The paper also discusses using such poisons as a deterrent against unauthorized training on creators' images.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -232,9 +232,9 @@
   "category": "frontier",
   "tag": "RAG",
   "url": "https://arxiv.org/abs/2402.07867",
-  "summary": "",
+  "summary": "Introduces knowledge corruption attacks on retrieval-augmented generation, where an attacker injects crafted texts into the knowledge base. The injected texts must satisfy two conditions: they are retrieved for the target question, and they lead the language model to produce an attacker-chosen answer. The authors formulate this as an optimization problem and give both black-box and white-box ways to craft the texts. On several question-answering datasets they report high attack success when only a handful of texts are injected into a knowledge base with millions of entries. They also test several defenses and report that these are insufficient.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -246,9 +246,9 @@
   "category": "survey",
   "tag": "benchmark",
   "url": "https://arxiv.org/abs/2006.12557",
-  "summary": "",
+  "summary": "Introduces a unified benchmark for comparing data poisoning and backdoor attacks under consistent conditions. The authors run a range of published attacks with common datasets, architectures, and training settings, in both from-scratch and transfer-learning scenarios. They report that many attacks are less effective than their original papers suggested and that results are sensitive to the training setup. Their findings also question common ways of measuring attack strength, such as the fraction of data modified. The benchmark code is released to support more standardized evaluation.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -260,9 +260,9 @@
   "category": "survey",
   "tag": "survey",
   "url": "https://arxiv.org/abs/2205.01992",
-  "summary": "",
+  "summary": "Surveys more than a hundred papers on training-time poisoning of machine learning models. It organizes the literature around a unified threat model covering the attacker's goal, knowledge, and capability, and treats attacks through a common optimization view. Attacks are grouped into indiscriminate, targeted, and backdoor categories, and defenses are categorized by how and when they act. The survey also discusses how the field has evolved and where evaluations are inconsistent. It ends with open challenges such as scalable defenses and more realistic threat models.",
   "owner": "B",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  },
  {
@@ -274,9 +274,9 @@
   "category": "frontier",
   "tag": "LLM pretraining, poison budget",
   "url": "https://arxiv.org/abs/2510.07192",
-  "summary": "",
+  "summary": "Challenges the assumption that poisoning attacks need to control a fixed percentage of the training corpus. The authors pretrain language models from 600 million to 13 billion parameters on compute-optimal datasets while keeping the number of poisoned documents fixed. They find that about 250 poisoned documents can implant a simple backdoor across all model and dataset sizes, even when the larger models see over twenty times more clean data. Smaller-scale ablations vary the poison density and distribution, and a fine-tuning experiment shows similar dynamics. The backdoors tested trigger low-stakes behaviors, and the authors call for more research on defenses.",
   "owner": "A",
-  "status": "todo",
+  "status": "draft-summary",
   "verified": true
  }
 ]
