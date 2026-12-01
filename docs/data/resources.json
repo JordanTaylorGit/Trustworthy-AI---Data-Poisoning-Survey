@@ -1,11 +1,86 @@
 [
-  {"name":"Adversarial Robustness Toolbox (ART)","type":"library","url":"","summary":"","verified":false},
-  {"name":"BackdoorBench","type":"benchmark","url":"","summary":"","verified":false},
-  {"name":"TrojanZoo","type":"library","url":"","summary":"","verified":false},
-  {"name":"BackdoorBox","type":"library","url":"","summary":"","verified":false},
-  {"name":"OpenBackdoor","type":"library","url":"","summary":"NLP backdoor attacks and defenses.","verified":false},
-  {"name":"Poisoning benchmark (Schwarzschild et al.)","type":"benchmark","url":"","summary":"","verified":false},
-  {"name":"NIST TrojAI","type":"benchmark","url":"","summary":"","verified":false},
-  {"name":"CIFAR-10 / GTSRB","type":"dataset","url":"","summary":"","verified":false},
-  {"name":"SST-2 / IMDB","type":"dataset","url":"","summary":"","verified":false}
+ {
+  "name": "Adversarial Robustness Toolbox (ART)",
+  "type": "library",
+  "url": "https://github.com/Trusted-AI/adversarial-robustness-toolbox",
+  "summary": "A general Python library for machine learning security, hosted by the LF AI & Data Foundation under an MIT license. It covers evasion, poisoning, extraction, and inference threats, so poisoning is one module among several. Its poisoning attacks include clean-label feature collision (Poison Frogs), gradient matching (Witches' Brew), Sleeper Agent, and hidden-trigger backdoors. Poisoning defenses include activation-clustering and provenance-based detectors, and a Deep Partition Aggregation classifier appears among its certification tools. Good for quickly running attacks from your paper list; less comprehensive for backdoor defenses than the dedicated backdoor toolkits.",
+  "verified": true
+ },
+ {
+  "name": "BackdoorBench",
+  "type": "benchmark and library",
+  "url": "https://github.com/SCLBD/BackdoorBench",
+  "summary": "An open-source benchmark for backdoor attacks and defenses from the NeurIPS 2022 Datasets and Benchmarks track (Wu et al.; arXiv 2206.12654). The original paper reports 8,000 attack-defense evaluations over 8 attacks, 9 defenses, 5 poisoning ratios, 5 models, and 4 datasets; later versions add more methods and a public leaderboard. Its defenses include Spectral Signatures and Anti-Backdoor Learning, two papers on your list. Datasets include CIFAR-10, CIFAR-100, GTSRB, and Tiny ImageNet. The README appears to carry a non-commercial license, so check it before reusing code.",
+  "verified": true
+ },
+ {
+  "name": "TrojanZoo",
+  "type": "evaluation framework",
+  "url": "https://github.com/ain-soph/trojanzoo",
+  "summary": "An open-source platform for evaluating neural backdoor attacks and defenses (Pang et al., IEEE EuroS&P 2022; arXiv 2012.09302). The authors present it as the first such platform and motivate it by non-unified, non-holistic, and non-adaptive evaluations in prior work. It treats metrics as first-class, implementing attack-performance metrics and defense-utility metrics, plus tools for analyzing attack-defense interactions. The repository has a GPL-style license and documentation.",
+  "verified": true
+ },
+ {
+  "name": "BackdoorBox",
+  "type": "library",
+  "url": "https://github.com/THUYimingLi/BackdoorBox",
+  "summary": "A PyTorch toolbox implementing backdoor attacks and defenses in one unified framework (Li et al., ICLR 2023 Workshop on Backdoor Attacks and Defenses in ML; arXiv 2302.01762). Implemented attacks include BadNets and the Label-Consistent attack from your list. Users can plug in their own datasets and models, and attack and defense modules can be used together or separately. It uses a GPL license, and when we checked the README it said the toolbox was still under development without a full user manual.",
+  "verified": true
+ },
+ {
+  "name": "OpenBackdoor",
+  "type": "library",
+  "url": "https://github.com/thunlp/OpenBackdoor",
+  "summary": "A toolkit for textual (NLP) backdoor attacks and defenses, released with Cui et al.'s NeurIPS 2022 Datasets and Benchmarks paper. It implements about a dozen attacks and several defenses behind a standard pipeline and works with Hugging Face models and datasets. The paper separates three attack scenarios (releasing poisoned datasets, pretrained models, and fine-tuned models) and adds stealthiness and validity metrics for poisoned text. It also proposes CUBE, a clustering-based defense baseline for poisoned datasets.",
+  "verified": true
+ },
+ {
+  "name": "BackdoorLLM",
+  "type": "benchmark",
+  "url": "https://github.com/bboylyg/BackdoorLLM",
+  "summary": "A benchmark and toolkit for backdoor attacks and defenses on large language models (arXiv 2408.12798; confirm the publication venue). It covers data poisoning, weight poisoning, hidden-state manipulation, and chain-of-thought hijacking. The authors report over 200 experiments across 8 attack strategies, 7 scenarios, and 6 model architectures, plus a defense toolkit with 7 methods. They state that existing defenses remain largely ineffective at detecting or mitigating backdoors in LLMs, a claim worth checking for your open-problems slide.",
+  "verified": true
+ },
+ {
+  "name": "Poisoning benchmark (Schwarzschild et al.)",
+  "type": "benchmark",
+  "url": "https://github.com/aks2203/poisoning-benchmark",
+  "summary": "The official implementation of the benchmark from Just How Toxic is Data Poisoning? (ICML 2021). It standardizes from-scratch training and white-box and black-box transfer-learning setups on CIFAR-10, with TinyImageNet benchmarks added in November 2020. You craft batches of poisons using the provided setup files and the scripts report benchmark scores. It can also test any batch of poisons in custom settings, which makes it useful for checking whether a reported attack holds up under consistent conditions.",
+  "verified": true
+ },
+ {
+  "name": "NIST TrojAI",
+  "type": "benchmark",
+  "url": "https://pages.nist.gov/trojai/",
+  "summary": "A program run by IARPA with NIST as a testing and evaluation partner, focused on detecting Trojans (backdoors) in already-trained AI models rather than cleaning training data. NIST generated and released more than 14,000 trojaned and clean models and datasets across tasks such as image classification and language. Detection methods were scored on sequestered data and posted to a public leaderboard. The competition is closed with results archived, and an IARPA final report dated January 2026 is on arXiv (2602.07152).",
+  "verified": true
+ },
+ {
+  "name": "CIFAR-10",
+  "type": "dataset",
+  "url": "https://www.cs.toronto.edu/~kriz/cifar.html",
+  "summary": "60,000 colour images of 32x32 pixels in 10 classes, with 50,000 for training and 10,000 for testing (Krizhevsky, 2009 tech report). It is the standard small-scale testbed for poisoning and backdoor papers because training from scratch is cheap. Several papers on your list use it, so check each one's exact setup before comparing results. Small images and a single dataset limit how far results generalize to web-scale settings.",
+  "verified": true
+ },
+ {
+  "name": "GTSRB (German Traffic Sign Recognition Benchmark)",
+  "type": "dataset",
+  "url": "https://benchmark.ini.rub.de/",
+  "summary": "A multi-class traffic-sign classification dataset with 43 classes and more than 50,000 images, created for an IJCNN 2011 competition (Stallkamp et al.). Backdoor papers use it because a sticker or patch on a traffic sign is an intuitive trigger scenario. It appears in the BackdoorBench datasets. Note that the original BadNets traffic-sign experiments used a different, US-based sign dataset.",
+  "verified": true
+ },
+ {
+  "name": "IMDB movie reviews",
+  "type": "dataset",
+  "url": "https://ai.stanford.edu/~amaas/data/sentiment/",
+  "summary": "A binary sentiment dataset of 25,000 training and 25,000 test movie reviews, introduced by Maas et al. at ACL 2011. It is a common text benchmark for poisoning and backdoor experiments in NLP. Long reviews make it a different test from short-sentence sets such as SST-2, and OpenBackdoor's paper reports that text length can affect attack success.",
+  "verified": true
+ },
+ {
+  "name": "SST-2 (Stanford Sentiment Treebank)",
+  "type": "dataset",
+  "url": "https://nlp.stanford.edu/sentiment/",
+  "summary": "A binary sentence-level sentiment dataset derived from the Stanford Sentiment Treebank of movie-review sentences (Socher et al., EMNLP 2013). The common Hugging Face version has about 67,000 training, 872 validation, and 1,821 test examples. Short sentences make it a standard small-scale target for trigger-word and syntactic backdoors. OpenBackdoor's usage examples attack a BERT model on SST-2.",
+  "verified": true
+ }
 ]

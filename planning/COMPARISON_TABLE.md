@@ -60,3 +60,10 @@ Rows are defenses, columns are attack types. Fill from the papers' own experimen
 - Do vision results transfer to LLMs and RAG?
 - Is the guarantee certified or empirical, and what exactly does it cover?
 - Does the threat model match a real pipeline (web scraping, crowdsourced fine-tuning data, shared checkpoints)?
+
+## Leads for filling Table 3 (found while checking software; verify each)
+
+- **BackdoorBench** implements Spectral Signatures and Anti-Backdoor Learning and reports evaluations of many attack-defense pairs. Use it as evidence for which defenses hold against which attacks, and as a tool if you want to run a small experiment.
+- **Sleeper Agent (Souri et al., NeurIPS 2022, arXiv 2106.08970)** is a hidden-trigger backdoor attack that, per its defenses section, was tested against Spectral Signatures, Activation Clustering, and DP-SGD. It reports that Neural Cleanse did not flag the backdoored class in its experiments, and that defenses showed a robustness-accuracy trade-off. Read it, then decide whether to add it as an extra evidence source (it is not one of your 20 papers).
+- **Phantom Transfer (Draganov et al., arXiv 2602.04899)** reports an LLM poisoning attack that survives 11 data-level defenses. Cite it in the critical-assessment slides as recent evidence about adaptive attackers, with its preprint status noted.
+- **TrojanZoo and OpenBackdoor** both argue that earlier evaluations were non-unified and non-adaptive (TrojanZoo) or over-estimated attack success in some settings (OpenBackdoor). These support your "results are not comparable" slide alongside Schwarzschild et al.
