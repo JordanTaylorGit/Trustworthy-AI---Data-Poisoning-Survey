@@ -75,12 +75,5 @@
   "url": "https://ai.stanford.edu/~amaas/data/sentiment/",
   "summary": "A binary sentiment dataset of 25,000 training and 25,000 test movie reviews, introduced by Maas et al. at ACL 2011. It is a common text benchmark for poisoning and backdoor experiments in NLP. Long reviews make it a different test from short-sentence sets such as SST-2, and OpenBackdoor's paper reports that text length can affect attack success.",
   "verified": true
- },
- {
-  "name": "SST-2 (Stanford Sentiment Treebank)",
-  "type": "dataset",
-  "url": "https://nlp.stanford.edu/sentiment/",
-  "summary": "A binary sentence-level sentiment dataset derived from the Stanford Sentiment Treebank of movie-review sentences (Socher et al., EMNLP 2013). The common Hugging Face version has about 67,000 training, 872 validation, and 1,821 test examples. Short sentences make it a standard small-scale target for trigger-word and syntactic backdoors. OpenBackdoor's usage examples attack a BERT model on SST-2.",
-  "verified": true
  }
 ]
