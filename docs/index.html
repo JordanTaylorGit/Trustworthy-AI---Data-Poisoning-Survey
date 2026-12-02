@@ -28,12 +28,14 @@
 <main class="wrap">
   <section id="overview">
     <h2>Topic overview</h2>
-    <p>TODO (3 short paragraphs): what data poisoning is, why it matters for trustworthy AI (models trained on scraped, crowd-sourced, or shared data), and a real incident or practical example.</p>
+    <p>Data poisoning is an attack on the training stage of a machine learning system. An attacker inserts, alters, or otherwise influences some of the training data so that the trained model behaves badly. The damage can be general (lower accuracy overall), targeted (a specific input is misclassified), or hidden (a backdoor that activates only when the input contains an attacker-chosen trigger).</p>
+    <p>This matters for trustworthy AI because it undermines integrity before a model is ever deployed, and a backdoored model can look fine on ordinary tests. Modern models are trained on data that is scraped from the web, contributed by crowds, or inherited from shared datasets and checkpoints, so the people training a model often cannot vouch for every example. Schwarzschild et al. note that practitioners surveyed in earlier work ranked data poisoning as their top adversarial machine learning concern, and Carlini et al. show that poisoning web-scale datasets can be practical, for example by taking over expired domains that a dataset still links to.</p>
+    <p>The problem is getting sharper with large language models and retrieval-augmented systems. Souly et al. report that a roughly fixed, small number of poisoned documents (about 250 in their experiments) implanted a backdoor in models from 600 million to 13 billion parameters, regardless of how much clean data they were trained on. Zou et al. show that injecting a handful of crafted texts into a retrieval knowledge base can steer a system&rsquo;s answers. These results suggest that an attacker may need an absolute number of samples rather than a large fraction of the data, which is why this survey pairs classic results with recent work.</p>
     <h3>Scope</h3>
     <p><strong>Covered:</strong> training-time poisoning (availability, targeted, backdoor) and defenses (detection, robust training, inspection and repair, certification), plus LLM, web-scale, and RAG settings.</p>
     <p><strong>Not covered:</strong> inference-time adversarial examples, model extraction, privacy attacks.</p>
     <h3>How this site is organized</h3>
-    <p>The framework below groups attacks by goal, mechanism, and setting, and defenses into four families. Each paper in the list is tagged with its category, and you can filter by it. Software and datasets are listed at the end.</p>
+    <p>The framework below groups attacks by goal, mechanism, and setting, and defenses into four families. The 20 papers are tagged as attacks (7), defenses (5), frontier work on LLMs, web-scale data, and retrieval (6), or surveys and benchmarks (2), and you can filter the list by tag or search it. We chose papers to cover foundational work, representative methods for each approach, and recent results, and we favored peer-reviewed venues; two entries are preprints and are labeled as such. Software, benchmarks, and datasets are listed at the end.</p>
   </section>
 
   <section id="taxonomy">
@@ -57,7 +59,73 @@
         </dl>
       </div>
     </div>
-    <p class="todo">TODO: add the synthesis for each category (assumptions, evaluation, strengths, limitations, open problems). Replace this block with a comparison table once <code>planning/COMPARISON_TABLE.md</code> is filled.</p>
+    <h3>Attacks</h3>
+    <p><strong>Indiscriminate attacks</strong> try to lower a model's overall accuracy. Biggio et al. do this for support vector machines by optimizing the position of an injected point, and Jagielski et al. extend the idea to regression. Both assume an attacker who knows the training data and the learning algorithm, and both evaluate on small models, so how far their results carry over to deep networks at scale is an open question.</p>
+    <p><strong>Targeted attacks</strong> aim to make a specific test input fail. Poison Frogs, MetaPoison, and Witches' Brew are all <em>clean-label</em>: the poisoned examples keep plausible, correct labels, so inspecting labels does not expose them. They differ in mechanism (feature collision, bilevel optimization with meta-learning, and gradient matching) and in how well they scale, with Witches' Brew reaching ImageNet-sized training. Success is usually measured on a handful of chosen targets, and Schwarzschild et al. report that these results are sensitive to experimental setup and that many methods fail in more realistic settings.</p>
+    <p><strong>Backdoor attacks</strong> plant a trigger. BadNets stamps a patch on training inputs and relabels them, and frames outsourced training and downloaded models as a supply-chain risk. The Label-Consistent attack keeps correct labels by first making target-class images harder to learn, which removes the visible label mismatch. Backdoors are evaluated by comparing clean accuracy with the rate at which the trigger succeeds.</p>
+    <p><strong>Frontier attacks.</strong> The newer papers move the threat model from a dataset the attacker controls to a pipeline the attacker can influence: web-scraped data (Carlini et al.), image-caption pairs for contrastive models (Carlini &amp; Terzis), crowdsourced instruction-tuning data (Wan et al.), text-to-image training data (Nightshade), pretraining corpora (Souly et al.), and retrieval knowledge bases (PoisonedRAG). Their reported poison counts are small in absolute terms, which is the main reason they matter.</p>
+
+    <h3>Defenses</h3>
+    <p><strong>Sanitization and detection</strong> look for poisoned examples in the training set. Spectral Signatures finds backdoored examples as outliers along the top singular direction of learned representations, removes them, and retrains. <!-- VERIFY: separability assumption and evaluation scope against the paper --> It relies on poisoned examples being separable in representation space, and it needs the poisoned dataset and a trained network.</p>
+    <p><strong>Robust training</strong> tries to learn a clean model from poisoned data. Anti-Backdoor Learning uses the observation that backdoored examples are learned faster than clean ones, isolating low-loss examples and later unlearning the backdoor. <!-- VERIFY: ABL's assumptions and limits against the paper --> Its assumption is about training dynamics, so it is worth asking whether stealthier attacks break it. For regression, Jagielski et al. propose TRIM, which refits on the points that fit best.</p>
+    <p><strong>Model inspection and repair</strong> work on a model that is already trained. Neural Cleanse reverse-engineers the smallest trigger that flips inputs to each label and flags labels whose trigger is unusually small, then mitigates by filtering or patching. It needs the model and some clean samples but not the poisoned data, and it targets backdoors rather than clean-label targeted attacks. NIST TrojAI (see resources) is a large-scale evaluation program for this kind of model-level detection.</p>
+    <p><strong>Certified defenses</strong> give guarantees, but the guarantees differ. Steinhardt et al. bound the worst-case loss for a defender that removes outliers and then trains a convex model. <!-- VERIFY: scope of Steinhardt certificate --> Deep Partition Aggregation trains separate models on disjoint partitions and takes a vote, certifying a prediction against a bounded number of poisoned samples at the cost of training each model on less data. In the papers we reviewed, neither is demonstrated at LLM scale.</p>
+
+    <h3>Cross-cutting observations</h3>
+    <p class="note">These are our synthesis of the papers above, not claims made by any single paper.</p>
+    <ul class="obs">
+      <li><strong>Budgets are shifting from percentages to counts.</strong> Several recent papers report small absolute numbers of poisoned samples (see the Souly et al., Wan et al., Nightshade, and PoisonedRAG entries), while Schwarzschild et al. argue that the usual "fraction of data modified" measure is a poor basis for comparison.</li>
+      <li><strong>Attacks became stealthier.</strong> Early backdoors used visibly mislabeled examples, while later attacks keep correct labels, which matters for any defense that looks for label inconsistencies.</li>
+      <li><strong>Every defense assumes something about what the defender controls:</strong> the training pipeline (ABL, DPA), the poisoned dataset plus a network (Spectral Signatures), or a trained model plus clean samples (Neural Cleanse). These assumptions are harder to meet for web-scale or crowdsourced data.</li>
+      <li><strong>Results are hard to compare.</strong> Schwarzschild et al. attribute inflated attack results to inconsistent experimental design, TrojanZoo notes that defense evaluations often assume non-adaptive attackers, and OpenBackdoor reports that attack success can look over-estimated in some text settings. BackdoorBench and the other toolkits listed below were built to address this.</li>
+      <li><strong>The threat model is moving from the dataset to the pipeline,</strong> including retrieval knowledge bases, which raises the question of whether retrieval corruption counts as training-time poisoning at all.</li>
+    </ul>
+
+    <h3>Open problems</h3>
+    <ul class="obs">
+      <li>Defenses, and especially certified ones, at LLM scale.</li>
+      <li>Defenses evaluated against attackers who know the defense, using a shared benchmark.</li>
+      <li>Realistic threat models and budgets for web scraping, crowdsourcing, and shared checkpoints.</li>
+      <li>Handling clean-label and stealthy attacks without losing clean accuracy.</li>
+      <li>Poisoning in retrieval and agent memory, where there may be no training step to defend.</li>
+    </ul>
+
+    <h3>Attacks at a glance</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Attack</th><th>Goal</th><th>Mechanism</th><th>Setting</th><th>Labels stay correct?</th></tr></thead>
+      <tbody>
+        <tr><td>Biggio et al. 2012</td><td>Indiscriminate</td><td>Gradient-based point injection</td><td>SVM</td><td>No</td></tr>
+        <tr><td>Jagielski et al. 2018</td><td>Indiscriminate</td><td>Optimization and statistical attacks</td><td>Linear regression</td><td>No</td></tr>
+        <tr><td>Poison Frogs 2018</td><td>Targeted</td><td>Feature collision</td><td>Transfer learning, small CNNs</td><td>Yes</td></tr>
+        <tr><td>BadNets 2019</td><td>Backdoor</td><td>Patch trigger plus relabeling</td><td>Outsourced training, transfer</td><td>No</td></tr>
+        <tr><td>Label-Consistent 2019</td><td>Backdoor</td><td>Hardened target-class images plus trigger</td><td>Image classification</td><td>Yes</td></tr>
+        <tr><td>MetaPoison 2020</td><td>Targeted</td><td>Bilevel optimization, meta-learning</td><td>From-scratch training</td><td>Yes</td></tr>
+        <tr><td>Witches&rsquo; Brew 2021</td><td>Targeted</td><td>Gradient matching</td><td>From-scratch, ImageNet scale</td><td>Yes</td></tr>
+        <tr><td>Carlini &amp; Terzis 2022</td><td>Backdoor, targeted</td><td>Poisoned image-caption pairs</td><td>Contrastive multimodal</td><td>Not applicable</td></tr>
+        <tr><td>Wan et al. 2023</td><td>Backdoor-like (trigger phrase)</td><td>Crafted instruction-tuning examples</td><td>LLM instruction tuning</td><td>Varies</td></tr>
+        <tr><td>Carlini et al. 2024</td><td>Enables other attacks</td><td>Expired domains, snapshot timing</td><td>Web-scale datasets</td><td>Not applicable</td></tr>
+        <tr><td>Nightshade 2024</td><td>Targeted (per prompt)</td><td>Shifted image features, matching captions</td><td>Text-to-image models</td><td>Looks aligned</td></tr>
+        <tr><td>PoisonedRAG 2025</td><td>Targeted</td><td>Injected knowledge-base texts</td><td>Retrieval-augmented generation</td><td>Not applicable</td></tr>
+        <tr><td>Souly et al. 2025</td><td>Backdoor</td><td>Trigger documents</td><td>LLM pretraining and fine-tuning</td><td>Not applicable</td></tr>
+      </tbody>
+    </table>
+    </div>
+
+    <h3>Defenses at a glance</h3>
+    <div class="tablewrap">
+    <table>
+      <thead><tr><th>Defense</th><th>Family</th><th>Targets</th><th>Defender needs</th><th>Guarantee</th></tr></thead>
+      <tbody>
+        <tr><td>Steinhardt et al. 2017</td><td>Certified</td><td>Indiscriminate</td><td>Convex learner, outlier removal</td><td>Loss bound for that defender</td></tr>
+        <tr><td>Spectral Signatures 2018</td><td>Sanitization</td><td>Backdoors</td><td>Poisoned dataset and trained network</td><td>None (analysis under a simple model)</td></tr>
+        <tr><td>Neural Cleanse 2019</td><td>Model inspection</td><td>Backdoors</td><td>Trained model and clean samples</td><td>None</td></tr>
+        <tr><td>Anti-Backdoor Learning 2021</td><td>Robust training</td><td>Backdoors</td><td>Control of training</td><td>None</td></tr>
+        <tr><td>Deep Partition Aggregation 2021</td><td>Certified</td><td>General poisoning</td><td>Control of training</td><td>Per-prediction, bounded number of samples</td></tr>
+        <tr><td>TRIM (Jagielski et al. 2018)</td><td>Robust training</td><td>Regression poisoning</td><td>Control of training</td><td>Analysis under assumptions</td></tr>
+      </tbody>
+    </table>
+    </div>
   </section>
 
   <section id="papers">
@@ -77,12 +145,19 @@
 
   <section id="disclosure">
     <h2>AI use disclosure</h2>
-    <p>TODO: paste the final statement from <code>planning/AI_DISCLOSURE_LOG.md</code>. Name each tool, what it was used for, and how output was verified or revised.</p>
+    <p>We used Claude (Anthropic) throughout this project. It was used to:</p>
+    <ul class="obs">
+      <li>draft the project plan, the framework, and the comparison-table and note templates</li>
+      <li>generate the code for this website (HTML, CSS, and JavaScript) and the repository structure</li>
+      <li>search for additional software, benchmarks, and datasets not covered by canidate papers</li>
+      <li>search for citation details and verify links of the provided initial canidate papers</li>
+    </ul>
+    <p>To check its output, each paper's title, authors, venue, and year were compared against arXiv, a proceedings page, or a publisher page, and team members verification of opening the links led to correct canidate papers. This exposed errors in the AI's initial scaffold, including a truncated title (PoisonedRAG) and differing titles and author lists between the BadNets preprint and its journal version, which we corrected. The paper selection, the framework, the comparisons, and all critical assessments are the team's own, and we are responsible for all content on this site.</p>
   </section>
 </main>
 
 <footer class="wrap foot">
-  <p>Course project for CSE 6324. Descriptions are the authors' paraphrases; follow the links for the original papers.</p>
+  <p>Course project for CSE 6324. Descriptions are the authors' paraphrases, follow the links for the original papers.</p>
 </footer>
 <script src="app.js"></script>
 </body>
