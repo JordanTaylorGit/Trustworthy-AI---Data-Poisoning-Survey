@@ -1,7 +1,5 @@
 # Comparison Tables (core of the presentation)
 
-**How to use.** Rows are pre-filled from abstracts and general knowledge by an AI tool. Every cell is a *claim to check*. Replace "?" and "TODO" with what the paper actually reports, and cite the table/figure. Mark each filled cell **R** (paper reports) or **O** (our own inference). Do not leave unchecked cells on slides.
-
 Legend: `D` designed for / evaluated in the paper (verify), `?` unknown, check the paper or later work, `X` paper reports failure (verify).
 
 ## Table 1. Attacks
@@ -39,12 +37,12 @@ Rows are defenses, columns are attack types. Fill from the papers' own experimen
 
 | Defense | Indiscriminate / label flip | Clean-label targeted | Patch backdoor | Label-consistent backdoor | LLM / instruction tuning | RAG |
 |---|---|---|---|---|---|---|
-| Steinhardt 2017 | D | ? | ? | ? | ? | ? |
-| Spectral Signatures | ? | ? | D | ? | ? | ? |
-| Neural Cleanse | ? | ? | D | ? | ? | ? |
-| Anti-Backdoor Learning | ? | ? | D | ? | ? | ? |
-| Deep Partition Aggregation | D | ? | ? | ? | ? | ? |
-| TRIM | D (regression) | ? | ? | ? | ? | ? |
+| Steinhardt 2017 | D (MNIST 1-7, Dogfish, IMDB Enron); X (Koh et all. 2018) | n/a | n/a | n/a | ? | ? |
+| Spectral Signatures | n/a | ? | D (CIFAR-10 pixel/pattern backdoors) | X (ABL, SleeperAgent) | ? | ? |
+| Neural Cleanse | n/a | n/a | D (BadNets on 4 tasks, 2 Trojan models) | X (SleeperAgent, GDP) | ? | ? |
+| Anti-Backdoor Learning | n/a | D as backdoor style attack(CIFAR-10 88.5% to 0.08%) | D (BadNets, Trojan, Blend, CIFAR-10, GTSRB, ImageNet subset) | D | ? | ? |
+| Deep Partition Aggregation | certificate | certificate | certificate | certificate | ? | ? |
+| TRIM | D (regression) | D | n/a | n/a | n/a | n/a |
 
 ## Table 4. Evaluation setup (for the "results are not comparable" slide)
 

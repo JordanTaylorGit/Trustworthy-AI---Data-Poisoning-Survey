@@ -1,9 +1,10 @@
 # Slides
+- Public site URL: [Github Pages Site](https://jordantaylorgit.github.io/Trustworthy-AI---Data-Poisoning-Survey/)
 
-- Google Slides link: _paste here_ (share: anyone with link can view)
-- Public site URL: _paste here_
+## Outline and time budget
 
-## Outline and time budget (25 min, about 16-18 slides)
+See `planning/SLIDES_OUTLINE.md` for the current slide-by-slide script (17 slides, 25 minutes). The table below is the original draft.
+
 
 | # | Section | Slides | Minutes | Presenter |
 |---|---|---|---|---|
