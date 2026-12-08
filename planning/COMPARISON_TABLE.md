@@ -44,12 +44,6 @@ Rows are defenses, columns are attack types. Fill from the papers' own experimen
 | Deep Partition Aggregation | certificate | certificate | certificate | certificate | ? | ? |
 | TRIM | D (regression) | D | n/a | n/a | n/a | n/a |
 
-## Table 4. Evaluation setup (for the "results are not comparable" slide)
-
-| Paper | Datasets | Models | Metrics | Poison budget measure | Adaptive attacker? | Code released? |
-|---|---|---|---|---|---|---|
-| (fill one row per paper from its experiments section) | | | | | | |
-
 ## Critical-assessment prompts
 
 - Are budgets realistic? A fraction of a web-scale dataset can still be millions of items. Compare with Carlini 2024's cost estimates.
